@@ -13,3 +13,17 @@ model Book {
   isbn      String   @unique
   createdAt DateTime @default(now())
 }
+
+enum Role{
+  ADMIN
+  REP
+}
+
+model User{
+  id        Int      @id @default(autoincrement())
+  name      String  
+  email     String  @unique
+  password  String
+  role      Role      @default(REP)
+  createdAt DateTime @default(now())
+}
