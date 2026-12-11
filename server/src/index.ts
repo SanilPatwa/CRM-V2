@@ -1,11 +1,19 @@
 import "dotenv/config";
+import {prisma} from "../src/lib/prisma.js"
 import express from "express";
 const app = express();
 app.use(express.json());
 const port = 3000;
 
 app.get('/api/health',(req,res)=>{
-    res.send("this is the home route");
+    res.json({
+        Status:"OK"
+    })
+})
+
+app.get('/api/books',async(req,res)=>{
+    let data = await prisma.book.findMany();
+    res.json({data});
 })
 
 app.listen(port,()=>{
