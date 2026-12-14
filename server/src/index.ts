@@ -8,12 +8,12 @@ const port = 3000;
 app.use('/api/auth',authRoutes);
 app.get('/api/health',(req,res)=>{
     res.json({
-        Status:"OK"
+        Status:"ok"
     })
 })
 
 app.get('/api/books',async(req,res)=>{
-    let data = await prisma.book.findMany();
+    const data = await prisma.book.findMany();
     res.json({data});
 })
 
