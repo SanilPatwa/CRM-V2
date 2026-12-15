@@ -14,16 +14,44 @@ model Book {
   createdAt DateTime @default(now())
 }
 
-enum Role{
+enum Role {
   ADMIN
   REP
 }
 
-model User{
+model User {
   id        Int      @id @default(autoincrement())
-  name      String  
-  email     String  @unique
+  name      String
+  email     String   @unique
   password  String
-  role      Role      @default(REP)
+  role      Role     @default(REP)
   createdAt DateTime @default(now())
+  leads     Lead[]
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  CONVERTED
+  LOST
+}
+
+enum LeadTemperature {
+  HOT
+  WARM
+  COLD
+}
+
+model Lead {
+  id           Int             @id @default(autoincrement())
+  name         String
+  location     String
+  phone        String
+  email        String?
+  status       LeadStatus      @default(NEW)
+  temperature  LeadTemperature @default(WARM)
+  assignedTo   User            @relation(fields: [assignedToId], references: [id])
+  assignedToId Int
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
 }

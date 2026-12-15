@@ -51,3 +51,8 @@ export type Book = Prisma.BookModel
  * 
  */
 export type User = Prisma.UserModel
+/**
+ * Model Lead
+ * 
+ */
+export type Lead = Prisma.LeadModel
