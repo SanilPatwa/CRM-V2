@@ -1,0 +1,36 @@
+import type { Request,Response } from "express";
+import {prisma} from "../lib/prisma.js"
+
+export const createLead = async(req:Request,res:Response)=>{
+    const {name,location,phone,email,temperature,assignedToId} = req.body;
+    if(!name || !location || !phone){
+        return res.status(400).json({
+            message:"Name, location and phone are required"
+        })
+    }
+
+    const {userId,role} = res.locals.user;
+    const ownerId = role === "ADMIN" && assignedToId? Number(assignedToId):userId;
+
+   try {
+  const lead = await prisma.lead.create({
+    data: {
+      name,
+      location,
+      phone,
+      email,
+      temperature,
+      assignedToId: ownerId,
+    },
+  });
+  return res.status(201).json({
+    lead,
+    message:"Lead created"
+  })
+} catch (error) {
+  console.error(error);
+  return res.status(500).json({
+    message:"Something went wrong"
+  })
+}
+}
