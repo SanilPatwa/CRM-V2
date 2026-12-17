@@ -49,3 +49,37 @@ export const getLead = async(req:Request, res:Response)=>{
         })
     }
 }
+
+export const updateLead = async(req:Request, res:Response) => {
+  try{
+    const id = Number(req.params.id);
+    const {userId,role} = res.locals.user;
+    const lead = await prisma.lead.findUnique({ where: { id } });
+    if(!lead){
+      return res.status(404).json({
+        message:"Lead not found"
+      })
+    }
+
+    if(role === "REP" && lead.assignedToId !== userId){
+      return res.status(403).json({
+        message:"Not Allowed"
+      })
+    }
+
+    const { name, location, phone, email, status, temperature, assignedToId } = req.body;
+    const updated = await prisma.lead.update({
+      where:{id},
+      data:{
+        name,location,phone,email,status,temperature,
+        assignedToId: role === "ADMIN" && assignedToId ? Number(assignedToId) : undefined,
+      }
+    })
+    return res.status(200).json({ message: "Lead updated", lead: updated });
+  }catch(error){
+    console.error(error);
+    return res.status(500).json({
+      message:"Something went wrong"
+    })
+  }
+}
