@@ -83,3 +83,31 @@ export const updateLead = async(req:Request, res:Response) => {
     })
   }
 }
+
+export const deleteLead = async(req:Request,res:Response) => {
+ try{
+   const id = Number(req.params.id);
+    const {role} = res.locals.user;
+  
+    if(role !== "ADMIN"){
+      return res.status(403).json({
+        message:"Only admins can delete leads"
+      })
+    }
+    const lead = await prisma.lead.findUnique({where:{id}});
+    if(!lead){
+      return res.status(404).json({
+        message:"Lead does not exist"
+      })
+    }
+    await prisma.lead.delete({where:{id}})
+    return res.status(200).json({
+      message:"Lead Deleted"
+    })
+ }catch(error){
+  console.log(error);
+  return res.status(500).json({
+    message:"Something went wrong!"
+  })
+ }
+}
