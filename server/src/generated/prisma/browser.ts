@@ -32,3 +32,8 @@ export type User = Prisma.UserModel
  * 
  */
 export type Lead = Prisma.LeadModel
+/**
+ * Model Note
+ * 
+ */
+export type Note = Prisma.NoteModel

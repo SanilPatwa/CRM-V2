@@ -27,6 +27,7 @@ model User {
   role      Role     @default(REP)
   createdAt DateTime @default(now())
   leads     Lead[]
+  notes Note[]
 }
 
 enum LeadStatus {
@@ -54,4 +55,16 @@ model Lead {
   assignedToId Int
   createdAt    DateTime        @default(now())
   updatedAt    DateTime        @updatedAt
+  notes Note[]
+}
+
+
+model Note{
+  id          Int     @id @default(autoincrement())
+  content     String
+  lead        Lead    @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  leadId      Int
+  author      User    @relation(fields: [authorId], references: [id])
+  authorId    Int
+  createdAt   DateTime    @default(now())
 }
