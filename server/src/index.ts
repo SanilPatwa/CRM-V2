@@ -3,6 +3,7 @@ import {prisma} from "../src/lib/prisma.js"
 import express from "express";
 import authRoutes from "./routes/auth.routes.js"
 import leadRoutes from "./routes/lead.routes.js"
+import dashboardRoutes from "./routes/dashboard.routes.js"
 const app = express();
 app.use(express.json());
 const port = 3000;
@@ -19,6 +20,7 @@ app.get('/api/books',async(req,res)=>{
 })
 
 app.use('/api/leads',leadRoutes);
+app.use("/api/dashboard", dashboardRoutes);
 
 app.listen(port,()=>{
     console.log(`App is listening to port ${port}`);
