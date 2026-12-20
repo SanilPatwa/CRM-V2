@@ -23,5 +23,6 @@ app.use('/api/leads',leadRoutes);
 app.use("/api/dashboard", dashboardRoutes);
 
 app.listen(port,()=>{
-    console.log(`App is listening to port ${port}`);
+    console.log(`App 
+        is listening to port ${port}`);
 })
