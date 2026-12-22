@@ -19,7 +19,7 @@ const Login = ()=>{
                 setError(data.message);
                 return;
             }
-            console.log("Logged in", data);
+            localStorage.setItem("token",data.token);
         }catch{
             setError("Server not reachable");
         }
